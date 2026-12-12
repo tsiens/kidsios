@@ -1,0 +1,2 @@
+# USB installation tool; its dependencies are installed automatically by pip.
+pymobiledevice3==11.75.0

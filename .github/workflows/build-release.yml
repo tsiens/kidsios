@@ -82,6 +82,8 @@ jobs:
               assert not any(n.endswith('.mobileprovision') for n in ipa.namelist())
           PY
           dpkg-deb --info dist/KidsHome.deb
+          expected_version="$(sed -n 's/^Version: //p' KidsHome/control)"
+          test "$(dpkg-deb -f dist/KidsHome.deb Version)" = "$expected_version"
           unzip -p dist/KidsIOS.ipa Payload/KidsIOS.app/KidsIOS > "$RUNNER_TEMP/KidsIOS"
           file "$RUNNER_TEMP/KidsIOS" | tee "$RUNNER_TEMP/architectures.txt"
           grep -q armv7 "$RUNNER_TEMP/architectures.txt"

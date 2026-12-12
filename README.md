@@ -17,15 +17,23 @@
 
 以下步骤针对本项目已试用的 iOS 10.3.4 环境。请先备份，并确认设备和系统版本适用于所选越狱工具。Socket 和三个前置组件由各自作者维护，原始文件位于 `windows/packages/`。
 
-下载仓库的 `windows/` 目录，保留 `packages/` 子目录；再从 GitHub Release 下载 `KidsIOS.ipa` 和 `KidsHome.deb`，放在 `KidsIOS.cmd` 同一目录。双击 `KidsIOS.cmd` 后按菜单操作，无需自行编译。GitHub 网页不提供单独下载整个目录的按钮；可以下载仓库源码 ZIP 后取出 `windows/`，也可以逐个下载该目录中的文件。助手需要 Windows、Python 3.9 或以上以及 Apple Mobile Device Support；首次使用 USB 安装时可能需要联网安装 `pymobiledevice3`。越狱操作与 Zebra 确认仍需在手机上完成。
+下载仓库的 `windows/` 目录，保留 `packages/` 子目录和 `requirements.txt`。双击 `KidsIOS.cmd` 后，助手显示越狱指南、启动网页服务并通过 gh-proxy.com 查询 GitHub 最新正式 Release。点击网页中的 KidsHome 或选择 USB 安装 KidsIOS 时，才通过该代理下载对应文件到临时目录，并按 Release 元数据中的 SHA-256 校验；退出时关闭服务并清除缓存，下载失败可检查电脑网络后重试。无需自行编译。GitHub 网页不提供单独下载整个目录的按钮；可以下载仓库源码 ZIP 后取出 `windows/`，也可以逐个下载该目录中的文件。助手需要 Windows、Python 3.9 或以上，以及从 [Microsoft Store 安装 iTunes](https://apps.microsoft.com/detail/9PB2MZ1ZMB1S) 提供 Apple 移动设备驱动。越狱操作与 Zebra 确认仍需在手机上完成。
 
-1. 使用 Apple ID 签名工具安装 [Socket](https://github.com/staturnzz/socket/releases)，按其[安装指南](https://ios.cfw.guide/installing-socket/)完成越狱。Socket 默认安装 Zebra；如已出现 Zebra，无需重复安装。
+USB 安装所需的 Python 包列在 [`windows/requirements.txt`](windows/requirements.txt)：`pymobiledevice3`，其依赖由 pip 自动安装。首次选择 USB 安装时，助手会按这份文件安装到当前用户目录；也可以在 `windows` 目录手动运行：
+
+```powershell
+py -3 -m pip install -r requirements.txt
+```
+
+安装 iTunes 后用 USB 连接并解锁 iPhone，在手机上选择信任电脑。如助手无法识别设备，先检查 iTunes 能否识别设备以及 Apple 移动设备驱动是否正常。
+
+1. 从 [Sideloadly 官网](https://sideloadly.io/)下载安装工具（未包含在 `windows/packages/`），使用 Apple ID 签名安装 [Socket](https://github.com/staturnzz/socket/releases)，按其[安装指南](https://ios.cfw.guide/installing-socket/)完成越狱。Socket 默认安装 Zebra；如已出现 Zebra，无需重复安装。
 2. 打开 Zebra，检查并安装下面三个前置 DEB：
    - [Cydia Substrate 0.9.6301](https://apt.saurik.com/debs/mobilesubstrate_0.9.6301_iphoneos-arm.deb)。
    - [Substrate Safe Mode 0.9.6001](https://apt.saurik.com/debs/com.saurik.substrate.safemode_0.9.6001_iphoneos-arm.deb)。
    - [AppSync Unified 官方发布页](https://github.com/akemin-dayo/AppSync/releases/tag/116.0)中的 `iphoneos-arm` 版本（iOS 10 的 rootful 越狱）。
-3. **先处理 Substrate 和 Safe Mode，再安装 AppSync Unified**。前两者互相依赖，应让 Zebra 将两者加入同一安装队列并一起处理；不要强制跳过依赖。若已有兼容组件，先检查已安装版本和冲突提示。安装助手可在局域网提供随包的 DEB，交给 Zebra 打开。遇到依赖错误，先解决错误再继续。
-4. 安装本项目生成的 `KidsIOS.ipa`，然后用 Zebra 安装 `KidsHome.deb`，按提示重启桌面。首次启动时授予相机、麦克风和照片权限。
+3. 在手机 Safari 打开助手显示的短地址，点选安装包并用 Zebra 打开。**先将 Substrate 和 Safe Mode 加入同一队列安装，再安装 AppSync Unified 和 KidsHome**；不要强制跳过依赖，确认软件包已完成配置。若已有兼容组件，先检查已安装版本和冲突提示。遇到依赖错误，先解决错误再继续。
+4. 在安装助手选择 1，通过 USB 安装 `KidsIOS.ipa`。按提示重启桌面，首次启动时授予相机、麦克风和照片权限。
 5. 测试 Home 返回、`9527` 退出、锁屏唤醒、录像和相册。确认正常后再停用引导式访问。重启手机后也应检查越狱、AppSync 和 KidsHome 是否已加载。
 
 AppSync 用于已越狱设备上安装伪签名 IPA；Socket 自身首次安装通常仍需正常 Apple 签名。若旧版应用由其他签名方式安装，直接覆盖可能因 `application-identifier` 不一致被拒绝。应先检查签名权限并做好数据备份，**不要为了解决覆盖失败而直接卸载应用**。
