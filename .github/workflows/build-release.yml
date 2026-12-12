@@ -47,6 +47,7 @@ jobs:
       - name: Build IPA and tweak
         run: |
           docker run --rm -v "$PWD:/project" -w /project kidsios-builder:ci bash scripts/build-ci.sh
+          sudo chown -R "$(id -u):$(id -g)" dist
       - name: Verify build outputs
         run: |
           python3 - <<'PY'
