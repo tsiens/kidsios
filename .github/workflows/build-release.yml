@@ -1,0 +1,84 @@
+name: Build and release
+run-name: ${{ github.ref_name }}
+
+on:
+  push:
+    tags:
+      - '*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Read annotated tag
+        if: github.event_name == 'push'
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          tag = os.environ['RELEASE_TAG']
+          ref = 'refs/tags/' + tag
+          kind = subprocess.check_output(['git', 'cat-file', '-t', ref], text=True).strip()
+          if kind != 'tag':
+              raise SystemExit('Release requires an annotated tag.')
+          data = subprocess.check_output(['git', 'cat-file', 'tag', ref])
+          message = data.split(b'\n\n', 1)[1]
+          if not message.strip():
+              raise SystemExit('The annotated tag message must not be empty.')
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'release-notes.txt').write_bytes(message)
+          PY
+      - name: Build Docker image
+        run: docker build -t kidsios-builder:ci .
+      - name: Test Windows installer
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build IPA and tweak
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project kidsios-builder:ci bash scripts/build-ci.sh
+      - name: Verify build outputs
+        run: |
+          python3 - <<'PY'
+          import plistlib, zipfile
+          with zipfile.ZipFile('dist/KidsIOS.ipa') as ipa:
+              info = plistlib.loads(ipa.read('Payload/KidsIOS.app/Info.plist'))
+              binary = ipa.read('Payload/KidsIOS.app/KidsIOS')
+              assert info['CFBundleIdentifier'] == 'com.tsiens.kidsios'
+              assert info['MinimumOSVersion'] == '10.0'
+              assert 'AppIcon60x60' in info['CFBundleIcons']['CFBundlePrimaryIcon']['CFBundleIconFiles']
+              assert 'Payload/KidsIOS.app/AppIcon60x60@2x.png' in ipa.namelist()
+              assert b'___isOSVersionAtLeast' not in binary
+              assert not any(n.endswith('.mobileprovision') for n in ipa.namelist())
+          PY
+          dpkg-deb --info dist/KidsHome.deb
+          unzip -p dist/KidsIOS.ipa Payload/KidsIOS.app/KidsIOS > "$RUNNER_TEMP/KidsIOS"
+          file "$RUNNER_TEMP/KidsIOS" | tee "$RUNNER_TEMP/architectures.txt"
+          grep -q armv7 "$RUNNER_TEMP/architectures.txt"
+          grep -q arm64 "$RUNNER_TEMP/architectures.txt"
+      - name: Package Windows installer
+        run: python3 scripts/package_release.py
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: KidsIOS-${{ github.ref_name }}
+          path: |
+            dist/KidsIOS.ipa
+            dist/KidsHome.deb
+            dist/KidsIOS-Windows.zip
+          if-no-files-found: error
+      - name: Publish GitHub release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" dist/KidsIOS.ipa dist/KidsHome.deb dist/KidsIOS-Windows.zip \
+            --verify-tag --title "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-notes.txt"

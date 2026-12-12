@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KidsIOS · 界面预览</title>
+  <link rel="icon" href="@@FAVICON@@">
+  <style>
+@@STYLES@@
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <img src="@@FAVICON@@" width="42" height="42" alt="">
+      <span>KidsIOS</span>
+    </a>
+  </header>
+  <main class="workspace">
+    <aside class="screen-nav">
+      <h1>界面预览</h1>
+      <nav id="screens" aria-label="界面预览"></nav>
+    </aside>
+    <section class="stage" aria-labelledby="current-screen">
+      <div class="stage-header">
+        <div><span class="device-label">iPhone 5 · 320 × 568 pt</span><h2 id="current-screen">首页</h2></div>
+        <button type="button" class="reset" id="reset">重置演示</button>
+      </div>
+      <div class="phone">
+        <div id="screen" class="phone-screen" role="group" aria-label="手机界面"></div>
+        <div class="phone-chin"><button type="button" id="physical-home" class="physical-home" aria-label="按 Home 键返回首页"></button></div>
+      </div>
+      <p id="screen-hint" class="screen-hint">点击手机里的按钮体验流程。取景和相册使用示例画面。</p>
+    </section>
+  </main>
+  <script id="prototype-art" type="application/json">@@ART@@</script>
+  <script>
+@@SCRIPT@@
+  </script>
+</body>
+</html>

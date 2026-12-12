@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>KidsIOS</string>
+    <key>CFBundleExecutable</key>
+    <string>KidsIOS</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.tsiens.kidsios</string>
+    <key>CFBundleIcons</key>
+    <dict>
+        <key>CFBundlePrimaryIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array><string>AppIcon60x60</string></array>
+            <key>UIPrerenderedIcon</key><true/>
+        </dict>
+    </dict>
+    <key>CFBundleIcons~ipad</key>
+    <dict>
+        <key>CFBundlePrimaryIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array><string>AppIcon60x60</string><string>AppIcon76x76</string><string>AppIcon83.5x83.5</string></array>
+            <key>UIPrerenderedIcon</key><true/>
+        </dict>
+    </dict>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>KidsIOS</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.6.2</string>
+    <key>CFBundleVersion</key>
+    <string>21</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>MinimumOSVersion</key>
+    <string>10.0</string>
+    <key>UIDeviceFamily</key>
+    <array>
+        <integer>1</integer>
+        <integer>2</integer>
+    </array>
+    <key>UILaunchImageFile</key>
+    <string>Default</string>
+    <key>UILaunchImages</key>
+    <array>
+        <dict>
+            <key>UILaunchImageName</key>
+            <string>Default</string>
+            <key>UILaunchImageOrientation</key>
+            <string>Portrait</string>
+            <key>UILaunchImageSize</key>
+            <string>{320, 480}</string>
+            <key>UILaunchImageMinimumOSVersion</key>
+            <string>7.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key>
+            <string>LaunchImage-700-568h</string>
+            <key>UILaunchImageOrientation</key>
+            <string>Portrait</string>
+            <key>UILaunchImageSize</key>
+            <string>{320, 568}</string>
+            <key>UILaunchImageMinimumOSVersion</key>
+            <string>7.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key>
+            <string>Default-667h</string>
+            <key>UILaunchImageOrientation</key>
+            <string>Portrait</string>
+            <key>UILaunchImageSize</key>
+            <string>{375, 667}</string>
+            <key>UILaunchImageMinimumOSVersion</key>
+            <string>7.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key>
+            <string>Default-736h</string>
+            <key>UILaunchImageOrientation</key>
+            <string>Portrait</string>
+            <key>UILaunchImageSize</key>
+            <string>{414, 736}</string>
+            <key>UILaunchImageMinimumOSVersion</key>
+            <string>7.0</string>
+        </dict>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <false/>
+    <key>UIStatusBarHidden</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>KidsIOS 需要使用相机来拍照。</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>KidsIOS 需要使用麦克风录制视频。</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>KidsIOS 需要将照片保存到相册。</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>KidsIOS 需要访问系统照片，以显示图库并保存拍摄的照片和视频。</string>
+</dict>
+</plist>

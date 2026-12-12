@@ -1,0 +1,9 @@
+Package: com.tsiens.kidshome
+Name: KidsHome
+Version: 0.3.4
+Architecture: iphoneos-arm
+Description: Home button integration for KidsIOS on iOS 10.
+Maintainer: KidsIOS
+Author: KidsIOS
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5100), firmware (>= 10.0), firmware (<< 11.0)
