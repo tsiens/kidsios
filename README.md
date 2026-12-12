@@ -2,6 +2,8 @@
 
 把旧 iPhone 变成给小朋友使用的相机、相册和计算器。项目包含应用 **KidsIOS** 和管理 Home 键的越狱插件 **KidsHome**。应用支持拍照、录像、浏览和删除系统照片图库中的内容，以及中文语音计算器。
 
+**[打开网页预览](https://tsiens.github.io/kidsios/)**
+
 目前已在 **iPhone 5、iOS 10.3.4、Socket** 上试用。KidsIOS 编译为 armv7 和 arm64，最低目标为 iOS 10.0；KidsHome 当前只针对 **32 位 iOS 10** 构建，其他设备与版本没有经过验证。开机启动、锁屏和 Home 键行为依赖越狱及插件正常加载。
 
 ## 儿童模式
@@ -52,7 +54,7 @@ python -m pymobiledevice3 apps install dist/KidsIOS.ipa
 
 ## 网页预览
 
-直接打开 [`docs/index.html`](docs/index.html) 即可预览，它是包含素材的单 HTML；屏幕下方的圆形按钮模拟 Home 键。GitHub 仓库文件页不会直接运行 HTML；要通过 GitHub Pages 预览，可在仓库设置中选择从分支的 `/docs` 目录部署。
+直接打开[在线预览](https://tsiens.github.io/kidsios/)，或下载后打开 [`docs/index.html`](docs/index.html)。它是包含素材的单 HTML；屏幕下方的圆形按钮模拟 Home 键。
 
 修改设计后，在带有 Pillow 和微软雅黑字体的 Windows 环境运行 `python design/build_preview.py`，会重新生成单 HTML 和应用图标资源。构建 App 本身直接使用仓库内已有的资源，不需要在 Linux 构建器中重新生成图片。
 

@@ -1,6 +1,6 @@
 Package: com.tsiens.kidsios
 Name: KidsIOS
-Version: 0.6.2
+Version: 0.1.0
 Architecture: iphoneos-arm
 Description: An offline-first camera and child-mode shell for older iPhones.
 Maintainer: KidsIOS
