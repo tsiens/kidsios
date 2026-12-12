@@ -2,4 +2,3 @@
 *.sh text eol=lf
 *.mk text eol=lf
 Makefile text eol=lf
-.env text eol=crlf

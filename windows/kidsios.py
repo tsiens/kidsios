@@ -30,10 +30,10 @@ def prepare_official_packages():
     for filename, expected in PACKAGES:
         source = RELEASE / "packages" / filename
         if not source.is_file():
-            raise RuntimeError(f"未找到 packages/{filename}，请完整解压成品包。")
+            raise RuntimeError(f"未找到 packages/{filename}，请完整下载 windows 目录。")
         data = source.read_bytes()
         if hashlib.sha256(data).hexdigest() != expected:
-            raise RuntimeError(f"packages/{filename} 校验失败，请重新获取成品包。")
+            raise RuntimeError(f"packages/{filename} 校验失败，请重新下载该文件。")
         target = SERVER_DIR / filename
         if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != expected:
             target.write_bytes(data)
@@ -142,7 +142,7 @@ def python_environment():
 def install_ipa():
     ipa = RELEASE / "KidsIOS.ipa"
     if not ipa.is_file():
-        raise RuntimeError("未找到 KidsIOS.ipa，请完整解压 Release 压缩包。")
+        raise RuntimeError("未找到 KidsIOS.ipa，请从 GitHub Release 下载并放到 windows 目录。")
     print("\n请连接并解锁 iPhone，确认已信任电脑、越狱已启用且 AppSync 已安装。")
     print("Windows 还需要已安装 Apple Mobile Device Support（例如 iTunes）。")
     env = python_environment()
@@ -167,7 +167,7 @@ def install_ipa():
 def install_kidshome():
     package = RELEASE / "KidsHome.deb"
     if not package.is_file():
-        raise RuntimeError("未找到 KidsHome.deb，请完整解压 Release 压缩包。")
+        raise RuntimeError("未找到 KidsHome.deb，请从 GitHub Release 下载并放到 windows 目录。")
     SERVER_DIR.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(package, SERVER_DIR / "KidsHome.deb")
     port = ensure_server()

@@ -2,13 +2,11 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 
 $required = @(
-    'Dockerfile',
-    'docker-compose.yml',
     'App/Info.plist',
     'Resources/Info.plist',
     'App/CameraViewController.m',
     'scripts/build_ipa.sh',
-    'scripts/build-remote.ps1',
+    'scripts/build-ci.sh',
     'scripts/install-ios.ps1'
 )
 foreach ($relative in $required) {

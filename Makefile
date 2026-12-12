@@ -1,5 +1,3 @@
-export THEOS_DEVICE_IP ?= $(shell if [ -f .env ]; then sed -n 's/^BUILD_HOST=//p' .env | head -n1; fi)
-export THEOS_DEVICE_PORT ?= 22
 export DEBUG ?= 0
 
 ARCHS ?= armv7 arm64

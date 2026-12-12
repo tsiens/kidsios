@@ -1,9 +1,10 @@
 小小手机 KidsIOS 安装助手（Windows）
 
-1. 完整解压本压缩包，安装 Python 3.9 或更高版本，并确保命令行能运行 Python。
-2. 双击 KidsIOS.cmd，按菜单顺序操作：Socket 越狱、前置组件、USB 安装、KidsHome 插件。
-3. Windows 需要 Apple Mobile Device Support，手机需要通过 USB 信任电脑。
-4. 首次选择 USB 安装时，助手会从 PyPI 下载 pymobiledevice3；前置 DEB 和 Socket IPA 已放在 packages 目录，无需再次下载。
-5. 安装前置组件和 KidsHome 需要手机与电脑在同一局域网，并在手机 Safari 与 Zebra 中操作；安装完成前请保持菜单窗口打开。
+1. 下载仓库中的 windows 目录，保留 packages 子目录；安装 Python 3.9 或以上。
+2. 从 GitHub Release 下载 KidsIOS.ipa 和 KidsHome.deb，放在 KidsIOS.cmd 同一目录。
+3. 双击 KidsIOS.cmd，按菜单顺序操作：Socket 越狱、前置组件、USB 安装、KidsHome 插件。
+4. Windows 需要 Apple Mobile Device Support，手机需要通过 USB 信任电脑。
+5. 首次选择 USB 安装时，助手会从 PyPI 下载 pymobiledevice3；前置 DEB 和 Socket IPA 已放在 packages 目录，无需再次下载。
+6. 安装前置组件和 KidsHome 需要手机与电脑在同一局域网，并在手机 Safari 与 Zebra 中操作；安装完成前请保持菜单窗口打开。
 
 现有应用如因 application-identifier 不一致而无法覆盖，不要卸载，请先备份并检查旧版签名权限。

@@ -40,14 +40,33 @@ jobs:
               raise SystemExit('The annotated tag message must not be empty.')
           pathlib.Path(os.environ['RUNNER_TEMP'], 'release-notes.txt').write_bytes(message)
           PY
-      - name: Build Docker image
-        run: docker build -t kidsios-builder:ci .
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bash build-essential ca-certificates clang curl file fakeroot git libxml2 \
+            libplist-utils libtinfo6 make perl rsync unzip xz-utils zip
+      - name: Set up Theos and iOS SDK
+        run: |
+          set -euo pipefail
+          theos="$RUNNER_TEMP/theos"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$theos"
+          mkdir -p "$theos/toolchain/linux" "$theos/sdks"
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 20 \
+            --output "$RUNNER_TEMP/toolchain.tar.xz" \
+            https://github.com/L1ghtmann/llvm-project/releases/download/test-210562a/iOSToolchain-x86_64.tar.xz
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 20 \
+            --output "$RUNNER_TEMP/sdk.tar.xz" \
+            https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS10.3.sdk.tar.xz
+          tar -xJf "$RUNNER_TEMP/toolchain.tar.xz" -C "$theos/toolchain"
+          tar -xJf "$RUNNER_TEMP/sdk.tar.xz" -C "$theos/sdks"
+          echo "THEOS=$theos" >> "$GITHUB_ENV"
+          echo "$theos/bin" >> "$GITHUB_PATH"
+          echo "$theos/toolchain/linux/iphone/bin" >> "$GITHUB_PATH"
       - name: Test Windows installer
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Build IPA and tweak
-        run: |
-          docker run --rm -v "$PWD:/project" -w /project kidsios-builder:ci bash scripts/build-ci.sh
-          sudo chown -R "$(id -u):$(id -g)" dist
+        run: bash scripts/build-ci.sh
       - name: Verify build outputs
         run: |
           python3 - <<'PY'
@@ -67,8 +86,6 @@ jobs:
           file "$RUNNER_TEMP/KidsIOS" | tee "$RUNNER_TEMP/architectures.txt"
           grep -q armv7 "$RUNNER_TEMP/architectures.txt"
           grep -q arm64 "$RUNNER_TEMP/architectures.txt"
-      - name: Package Windows installer
-        run: python3 scripts/package_release.py
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -76,7 +93,6 @@ jobs:
           path: |
             dist/KidsIOS.ipa
             dist/KidsHome.deb
-            dist/KidsIOS-Windows.zip
           if-no-files-found: error
       - name: Publish GitHub release
         if: github.event_name == 'push'
@@ -84,5 +100,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" dist/KidsIOS.ipa dist/KidsHome.deb dist/KidsIOS-Windows.zip \
+          gh release create "$RELEASE_TAG" dist/KidsIOS.ipa dist/KidsHome.deb \
             --verify-tag --title "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-notes.txt"

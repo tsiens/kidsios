@@ -13,9 +13,9 @@
 
 ## 首次准备 iPhone 5
 
-以下步骤针对本项目已试用的 iOS 10.3.4 环境。请先备份，并确认设备和系统版本适用于所选越狱工具。Socket 和三个前置组件由各自作者维护，原始文件随成品包提供。
+以下步骤针对本项目已试用的 iOS 10.3.4 环境。请先备份，并确认设备和系统版本适用于所选越狱工具。Socket 和三个前置组件由各自作者维护，原始文件位于 `windows/packages/`。
 
-普通用户可从 GitHub Release 下载 `KidsIOS-Windows.zip`，解压后双击 `KidsIOS.cmd`，按菜单选择越狱指南、前置组件、USB 安装和插件安装，无需下载源码或自行编译。Socket IPA 和三个前置 DEB 已放在成品包的 `packages/` 目录，助手读取并校验本地文件。助手需要 Windows、Python 3.9 或以上以及 Apple Mobile Device Support；首次使用 USB 安装时可能需要联网安装 `pymobiledevice3`。越狱操作与 Zebra 确认仍需在手机上完成。
+下载仓库的 `windows/` 目录，保留 `packages/` 子目录；再从 GitHub Release 下载 `KidsIOS.ipa` 和 `KidsHome.deb`，放在 `KidsIOS.cmd` 同一目录。双击 `KidsIOS.cmd` 后按菜单操作，无需自行编译。GitHub 网页不提供单独下载整个目录的按钮；可以下载仓库源码 ZIP 后取出 `windows/`，也可以逐个下载该目录中的文件。助手需要 Windows、Python 3.9 或以上以及 Apple Mobile Device Support；首次使用 USB 安装时可能需要联网安装 `pymobiledevice3`。越狱操作与 Zebra 确认仍需在手机上完成。
 
 1. 使用 Apple ID 签名工具安装 [Socket](https://github.com/staturnzz/socket/releases)，按其[安装指南](https://ios.cfw.guide/installing-socket/)完成越狱。Socket 默认安装 Zebra；如已出现 Zebra，无需重复安装。
 2. 打开 Zebra，检查并安装下面三个前置 DEB：
@@ -35,23 +35,12 @@ AppSync 用于已越狱设备上安装伪签名 IPA；Socket 自身首次安装�
 
 ## 构建
 
-Docker 构建器使用 Theos、Linux iOS 工具链与 iPhoneOS 10.3 SDK。生成的 IPA 是 ldid 伪签名包，不包含 Apple 证书或描述文件；未越狱设备需要另外进行有效的 Apple 签名。
-
-在装有 Docker 的 Linux 主机上：
-
-```bash
-docker build -t kidsios-builder:local .
-docker run --rm -v "$PWD:/project" -w /project kidsios-builder:local bash scripts/build-ci.sh
-```
+GitHub Actions 在 Ubuntu 运行机上安装 Theos、Linux iOS 工具链与 iPhoneOS 10.3 SDK，再运行 `bash scripts/build-ci.sh`。生成的 IPA 是 ldid 伪签名包，不包含 Apple 证书或描述文件；未越狱设备需要另外进行有效的 Apple 签名。
 
 输出：
 
 - `dist/KidsIOS.ipa`：应用，armv7 + arm64。
 - `dist/KidsHome.deb`：iOS 10 的 armv7 SpringBoard 插件。
-
-运行 `python scripts/package_release.py` 可将两个产物和 Windows 安装助手打包为 `dist/KidsIOS-Windows.zip`。
-
-Windows 用户也可复制 `.env.example` 为 `.env`，填写自己的构建主机、SSH 账号、仓库路径和密钥路径，再运行 `scripts/build-remote.ps1` 构建 IPA，或运行 `scripts/build-home-remote.ps1` 构建插件。相关设置仅保存在本地 `.env`；构建主机需安装 Docker 和 Compose。可按需配置代理。
 
 USB 安装可以使用 `pymobiledevice3` 或 `ideviceinstaller`，设备需要解锁并信任电脑。使用 `pymobiledevice3` 的示例：
 
@@ -69,7 +58,7 @@ python -m pymobiledevice3 apps install dist/KidsIOS.ipa
 
 ## GitHub Actions 与发布
 
-`.github/workflows/build-release.yml` 是唯一的自动构建和发布工作流：推送任意 tag 会触发一个运行，运行名称使用 tag 名称，同时构建并上传 IPA、DEB 和 Windows 成品包。tag 必须是带正文的 annotated tag；GitHub Release 标题使用 tag 名称，正文直接来自该 tag 的完整正文。也可以手动运行工作流仅构建并下载 artifacts，不发布 Release。
+`.github/workflows/build-release.yml` 是唯一的自动构建和发布工作流：推送任意 tag 会触发一个运行，运行名称使用 tag 名称，同时构建并上传 IPA 和 DEB。tag 必须是带正文的 annotated tag；GitHub Release 标题使用 tag 名称，正文直接来自该 tag 的完整正文。也可以手动运行工作流仅构建并下载 artifacts，不发布 Release。
 
 发布前先检查即将提交的内容、commit 文案以及相对于上一个 tag 的 annotated tag 正文；确认后再提交、打 tag 和推送。不要把 `.env`、私钥、证书、描述文件、手机日志、生成的安装包或个人构建配置提交到仓库。Release 文件是构建产生的伪签名包，不包含 Apple 开发者证书。
 
@@ -80,10 +69,10 @@ python -m pymobiledevice3 apps install dist/KidsIOS.ipa
 - `KidsHome/`：SpringBoard 插件、依赖与打包配置。
 - `design/`：预览源码、绘图脚本和应用共用的图标素材。
 - `docs/`：可直接打开或发布到 GitHub Pages 的单文件预览。
-- `scripts/`：本地与远程构建、安装及设备辅助脚本。
-- `windows/`：Release 成品中的 Windows 安装助手、使用说明及随包的第三方原始安装文件。
+- `scripts/`：构建、安装及设备辅助脚本。
+- `windows/`：Windows 安装助手、使用说明及第三方原始安装文件。
 - `tests/`：工作区检查。
-- `Dockerfile`、`docker-compose.yml`、`Makefile`：构建环境和 App 打包配置。
+- `Makefile`：App 打包配置。
 - `dist/`、`packages/`、`cache/`、`work/`：本地产物或缓存，不提交。
 
 本项目尚未指定开源许可证；公开发布及再分发前，请确定项目许可并核查使用素材和字体的再分发权限。第三方工具和 SDK 适用各自的许可。
